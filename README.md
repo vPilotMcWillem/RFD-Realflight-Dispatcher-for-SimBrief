@@ -53,7 +53,6 @@ If no real flight matches, RFD falls back to a reverse-direction parity guess an
 - [User manual](Documentation/RFD_MANUAL.md) — install, API key, usage, troubleshooting, compatibility
 - [PDF guide](Documentation/RealFlight_Dispatcher_Guide.pdf)
 - [Changelog](CHANGELOG.md)
-- [v2.1.0 announcement](https://vpilotmcwillem.github.io/RFD-Realflight-Dispatcher-for-SimBrief/Documentation/RFD_update_2.1.0.html) — the forum post (also as [plain text](Documentation/RFD_update_2.1.0.txt))
 
 ## Updates
 
