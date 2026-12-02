@@ -13,7 +13,7 @@ A userscript for `dispatch.simbrief.com` that fills in a real (or as realistic a
 > **This is a one-time setup.** Steps 1–4 only need to happen once. After that, the script stays installed and runs automatically every time you visit `dispatch.simbrief.com` — no reinstalling, no re-pasting, even after restarting your browser or computer — as long as you don't uninstall the extension or delete the script yourself.
 
 1. Install any userscript manager (Tamperish, Tampermonkey, Violentmonkey, Safari's "Userscripts", etc.).
-2. Create a new script → paste in the full contents of `RFD_user.js` → save.
+2. Create a new script → paste in the full contents of `RFD.user.js` → save.
 3. Sign up at `https://airlabs.co` → copy your API key → save it into a plain text file (e.g. `apikey.ini`), just the key, nothing else.
 4. Open `https://dispatch.simbrief.com/` → click **"Load key"** in the toolbar → pick your key file.
 5. Fill in Depart / Arrive / Departure time as usual → click **"Real Flights"**.
@@ -51,13 +51,13 @@ Jump to: [§3 API key](#3-setting-the-api-key) · [§4 Using it](#4-using-it) ·
 - A browser with any userscript manager installed (Tamperish, Tampermonkey, Violentmonkey, Safari's native "Userscripts" extension, etc.).
 - A free or paid **AirLabs** account with an API key. Sign up at `https://airlabs.co` → dashboard → copy your API key.
   Note: the free plan gives roughly **1,000 queries/month**. Each click on the button uses 1 or 2 calls (forward direction + optional reverse-direction fallback) — see §5a for the exact math.
-- The file `RFD_user.js`.
+- The file `RFD.user.js`.
 - A plain text file containing your API key (e.g. `apikey.ini`) — see §3.
 
 ## 2. Installing the script
 
 1. Open your userscript manager's dashboard.
-2. Import/create a new script and paste in the full contents of `RFD_user.js` (or use "Import from file" if your extension supports it).
+2. Import/create a new script and paste in the full contents of `RFD.user.js` (or use "Import from file" if your extension supports it).
 3. Save. The script is active on `https://dispatch.simbrief.com/*` — this includes `/options/new`, `/options/latest`, `/briefing/latest`, and any other route on that domain, including SPA (in-app) navigation without a full page reload (the script re-checks its buttons every second and re-adds them if the page's own React re-render removed them).
 
 ## 3. Setting the API key
