@@ -1,6 +1,16 @@
 # RFD — RealFlight Dispatcher — Changelog
 
-**Versioning:** the first number (`2.0`) is the script's own version, as set in `RFD_user.js`'s `@version` header — it only changes when the script's code changes. The number after the dot (`.1`, `.2`, ...) is the package/release revision — it increments when supporting files (manual, changelog, screenshots, zip packaging) are updated while the script itself stays byte-for-byte identical.
+**Versioning:** the first number (`2.0`) is the script's own version, as set in `RFD.user.js`'s `@version` header — it only changes when the script's code changes. The number after the dot (`.1`, `.2`, ...) is the package/release revision — it increments when supporting files (manual, changelog, screenshots, zip packaging) are updated while the script itself stays byte-for-byte identical.
+
+## 2.1.0 — 2026-12-02
+
+One-click installation. Script logic unchanged.
+
+- **New `install.html` installer page.** Detects the visitor's browser (Chrome, Edge, Firefox, Opera), links the matching Tampermonkey download, and installs the script with one click. It does not contain or download the script itself: the "Install RFD" button is a plain link to `RFD.user.js`, which Tampermonkey fetches and installs.
+- **Script renamed `RFD_user.js` → `RFD.user.js`.** Tampermonkey only opens its install dialog for links ending in `.user.js`, so the old name could not be installed with one click. Anyone linking to the old file name must update the link.
+- Opera notice built into the installer page (Tampermonkey Legacy, "Allow access to search engine results").
+- "Copy link" fallback for *Tampermonkey → Utilities → Install from URL* when the install button does nothing.
+- README "Quick install" now points to the installer page; `Documentation/RFD_MANUAL.md` uses the new file name.
 
 ## 2.0.1 — 2026-07-03
 
