@@ -54,6 +54,14 @@ If no real flight matches, RFD falls back to a reverse-direction parity guess an
 - [PDF guide](Documentation/RealFlight_Dispatcher_Guide.pdf)
 - [Changelog](CHANGELOG.md)
 
+## Updates
+
+Installed through the [installer page](https://vpilotmcwillem.github.io/RFD-Realflight-Dispatcher-for-SimBrief/install.html), RFD updates itself: Tampermonkey checks GitHub about once a day and installs a newer version automatically. If you installed an older version, press **Install RFD** on the installer page once more to get automatic updates.
+
+## Problems and requests
+
+Found a bug or have an idea? [Open an issue](https://github.com/vPilotMcWillem/RFD-Realflight-Dispatcher-for-SimBrief/issues/new/choose) and pick **Bug report** or **Feature request**. For a bug, please attach the `debug.txt` from the **Debug** button in the RFD toolbar. **Never post your AirLabs API key.**
+
 ## Screenshots
 
 | | |
