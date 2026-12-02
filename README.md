@@ -4,7 +4,7 @@ A userscript for [dispatch.simbrief.com](https://dispatch.simbrief.com/) that fi
 
 Works with any userscript manager: Tampermonkey, Violentmonkey, Tamperish, Greasemonkey, Safari's built-in *Userscripts*.
 
-![RFD infographic](Screenshots/RFD_Infographic.webp)
+![RFD infographic](Screenshots/RFD_Infographic.png)
 
 ## Quick install (one-time)
 
