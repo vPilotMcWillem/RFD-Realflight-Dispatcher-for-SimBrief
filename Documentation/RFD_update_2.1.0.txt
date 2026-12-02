@@ -1,0 +1,75 @@
+RealFlight Dispatcher — #RFD — UPDATE v2.1.0
+"For those who want more than simulation".
+
+WHAT'S NEW IN 2.1.0
+
+- One-click install: open the installer page, click "Get Tampermonkey", then "Install RFD". It detects your browser (Chrome, Edge, Firefox, Opera) and links the right extension. No copy/paste of code any more.
+  https://vpilotmcwillem.github.io/RFD-Realflight-Dispatcher-for-SimBrief/install.html
+
+- openSAM support: RFD now writes ARRIVAL_STAND=<gate>; into the Dispatcher Remarks when the arrival gate is known. openSAM reads this line from your SimBrief OFP and selects that stand automatically after arrival. No gate known = the line stays empty and you can type the stand yourself. The name must match a stand name in the airport's scenery.
+
+- Departure and arrival terminal + gate are now also written to the Dispatcher Remarks.
+
+- Automatic updates: Tampermonkey checks GitHub about once a day and updates RFD by itself. If you installed an older version, press "Install RFD" on the installer page once more to switch this on.
+
+- Script renamed to RFD.user.js (this is what makes the one-click install possible).
+
+Release + download: https://github.com/vPilotMcWillem/RFD-Realflight-Dispatcher-for-SimBrief/releases/tag/v2.1.0
+Full changelog: https://github.com/vPilotMcWillem/RFD-Realflight-Dispatcher-for-SimBrief/blob/main/CHANGELOG.md
+
+
+PROBLEMS OR REQUESTS?
+
+Open an issue on GitHub and choose "Bug report" or "Feature request":
+https://github.com/vPilotMcWillem/RFD-Realflight-Dispatcher-for-SimBrief/issues/new/choose
+
+For a bug, please attach the debug.txt from the "Debug" button in the RFD toolbar. Never post your AirLabs API key.
+
+
+WHAT IT IS
+
+A free userscript for dispatch.simbrief.com that replaces SimBrief's default random flight number with a real, currently scheduled one — pulled live from the AirLabs flight data API. One click, and your dispatch reflects an actual airline flying that actual route.
+
+WHAT IT DOES
+
+- Fills in a real flight number for your Depart -> Arrive route, matched to your planned departure time
+- Fills in Airline, Gate, Terminal, and Baggage Claim when that data is available
+- Adds Status and Delay info straight into Dispatcher Remarks
+- Writes ARRIVAL_STAND=<gate>; for openSAM
+- Lets you choose from multiple matching flights, or set an airline preference (IATA/ICAO)
+- Two search modes: precise real-time schedules (~10h ahead) or broader weekday route patterns — switch anytime with one click
+- Falls back gracefully (reversed-parity guess, then a clean SBRF-style number) so the field is never left empty
+- Works with any userscript manager — Tampermonkey, Violentmonkey, Tamperish, Safari's Userscripts
+- Built-in Debug button — downloads a log file if something doesn't work as expected
+
+WHAT IT DOESN'T DO
+
+- Aircraft type, registration, route, callsign, crew, pax — not touched, that's still on you
+- No historical flights, no flights more than ~10h out in precise mode (an AirLabs limitation — switch to Routes mode for further-out flights)
+- Doesn't touch Departure Time/EOBT — SimBrief's own field logic conflicts with writing to it
+- Not a guarantee — fallback numbers are educated guesses, not confirmed flights (clearly labeled in the debug log)
+
+REQUIREMENTS
+
+- A userscript manager extension in your browser (Tampermonkey recommended)
+- A free AirLabs API key (airlabs.co) — roughly 1,000 free queries/month
+
+IN THE RELEASE
+
+- RFD.user.js — the script
+- install.html — the installer page
+- The repository also has apikey.ini (empty template), Documentation/ (manual + PDF guide) and Screenshots/
+
+
+KNOWN ISSUE — OPERA
+
+Toolbar buttons may not appear at all in Opera, even with Developer Mode and "Allow User Scripts" enabled.
+
+Cause: a confirmed Tampermonkey/Opera compatibility issue, not a script issue. Regular Tampermonkey (5.3.x) requires Chromium 120+; on older Opera builds, script injection silently fails — no error, no console output.
+
+Fix:
+1. Install Tampermonkey Legacy from the Chrome Web Store instead.
+2. Enable "Allow access to search engine results" on its extension page.
+3. Reinstall the RFD script as usual.
+
+Confirmed working out of the box in Chrome, Safari, and Brave.
