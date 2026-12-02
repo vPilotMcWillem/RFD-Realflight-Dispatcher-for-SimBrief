@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         RFD - RealFlight Dispatcher (for SimBrief)
 // @namespace    https://dispatch.simbrief.com/
-// @version      2.0
+// @version      2.1
 // @description  Vult Flight Number op dispatch.simbrief.com. Cascade: 1) echt AirLabs-nummer voor dep->arr, 2) anders omgekeerde richting met pariteit-omklap, 3) anders SBRF-formaat (601A). Vult ook Gate/Terminal/Baggage/Status/Delay. API key instellen via de knop op de pagina - werkt met elke userscript-extensie (Tampermonkey, Userscripts, etc.).
 // @match        https://dispatch.simbrief.com/*
 // @run-at       document-idle
@@ -830,11 +830,45 @@
     // betrouwbare terminal/gate/baggage/status/delay-data voor deze vlucht.
     if (r.source === 'airlabs' && r.raw) {
       setDispatcherRemarks(r.raw, true);
+
+      // Departure én Arrival (terminal + gate) ook in de remarks zetten, ook als
+      // ze al in een eigen SimBrief-veld zijn ingevuld. Alleen wat beschikbaar is.
+      const rmk = document.getElementById('manualrmk');
+      if (rmk) {
+        const val = (rawVal, key, label) => String(rawVal || readKey(key, label) || '').trim();
+        const add = (tag, v, list) => { if (v && !rmk.value.includes(tag + ':')) list.push(tag + ': ' + v); };
+        const dep = [];
+        add('DepTerm', val(r.raw.dep_terminal, 'depTerminal', CONFIG.depTerminalLabel), dep);
+        add('DepGate', val(r.raw.dep_gate, 'depGate', CONFIG.depGateLabel), dep);
+        const arrLine = [];
+        add('ArrTerm', val(r.raw.arr_terminal, 'arrTerminal', CONFIG.arrTerminalLabel), arrLine);
+        add('ArrGate', val(r.raw.arr_gate, 'arrGate', CONFIG.arrGateLabel), arrLine);
+
+        const lines = [rmk.value, dep.join(' | '), arrLine.join(' | ')];
+        setFieldValue(rmk, lines.filter(Boolean).join('\n'));
+      }
+
       // UITGESCHAKELD: het wijzigen van #date triggert SimBrief's eigen
       // onchange-handlers (checkdate_asp4/update_map_altnwx/updatedaynight),
       // die kennelijk andere velden (o.a. Flight Number) herberekenen/resetten.
       // Blijft uit tot duidelijk is hoe dat neveneffect te voorkomen is.
       // updateDepartureDateTime(r.raw);
+    }
+
+    // ARRIVAL_STAND-regel: automatisch gevuld met arr_gate als die beschikbaar is
+    // (AirLabs of het Arrival Gate-veld). Is er nog geen gate, dan blijft hij leeg
+    // zodat je de stand later zelf kunt invullen; een lege regel uit een eerdere
+    // run wordt bijgewerkt zodra er wel een gate is.
+    const stand = String((r.raw && r.raw.arr_gate) || readKey('arrGate', CONFIG.arrGateLabel) || '').trim();
+    const standRmk = document.getElementById('manualrmk');
+    if (standRmk) {
+      const standLine = 'ARRIVAL_STAND=' + stand + ';';
+      const standRe = /ARRIVAL_STAND=[^;\n]*;?/;
+      if (standRe.test(standRmk.value)) {
+        if (stand) setFieldValue(standRmk, standRmk.value.replace(standRe, standLine));
+      } else {
+        setFieldValue(standRmk, (standRmk.value ? standRmk.value + '\n' : '') + standLine);
+      }
     }
 
     return r;

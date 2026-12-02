@@ -17,6 +17,10 @@ Works with any userscript manager: Tampermonkey, Violentmonkey, Tamperish, Greas
 
 The script stays installed and runs every time you visit SimBrief Dispatch.
 
+## openSAM users
+
+RFD writes `ARRIVAL_STAND=<gate>;` into the Dispatcher Remarks when the arrival gate is known. openSAM reads this line from your SimBrief OFP and selects that stand automatically after arrival. If no gate is known the line stays empty and you can type the stand in yourself. The name must match a stand name in the airport's scenery.
+
 ## Using it
 
 | Toolbar item | What it does |
