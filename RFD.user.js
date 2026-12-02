@@ -4,6 +4,8 @@
 // @version      2.1
 // @description  Vult Flight Number op dispatch.simbrief.com. Cascade: 1) echt AirLabs-nummer voor dep->arr, 2) anders omgekeerde richting met pariteit-omklap, 3) anders SBRF-formaat (601A). Vult ook Gate/Terminal/Baggage/Status/Delay. API key instellen via de knop op de pagina - werkt met elke userscript-extensie (Tampermonkey, Userscripts, etc.).
 // @match        https://dispatch.simbrief.com/*
+// @updateURL    https://raw.githubusercontent.com/vPilotMcWillem/RFD-Realflight-Dispatcher-for-SimBrief/main/RFD.user.js
+// @downloadURL  https://raw.githubusercontent.com/vPilotMcWillem/RFD-Realflight-Dispatcher-for-SimBrief/main/RFD.user.js
 // @run-at       document-idle
 // @grant        GM_getValue
 // @grant        GM_setValue
