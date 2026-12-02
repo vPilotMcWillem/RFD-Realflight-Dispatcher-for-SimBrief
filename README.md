@@ -8,8 +8,8 @@ Works with any userscript manager: Tampermonkey, Violentmonkey, Tamperish, Greas
 
 ## Quick install (one-time)
 
-1. Open the **[one-click installer page](https://vpilotmcwillem.github.io/-RFD-Realflight-Dispatcher-for-SimBrief-/install.html)** (or download [`install.html`](install.html) and open it). It detects your browser, links the right Tampermonkey, and installs the script with one click.
-   *Manual alternative:* install a userscript manager (Tampermonkey, Violentmonkey, Safari *Userscripts*, …), then open the [raw `RFD.user.js`](https://raw.githubusercontent.com/vPilotMcWillem/-RFD-Realflight-Dispatcher-for-SimBrief-/main/RFD.user.js) and press **Install**.
+1. Open the **[one-click installer page](https://vpilotmcwillem.github.io/RFD-Realflight-Dispatcher-for-SimBrief/install.html)** (or download [`install.html`](install.html) and open it). It detects your browser, links the right Tampermonkey, and installs the script with one click.
+   *Manual alternative:* install a userscript manager (Tampermonkey, Violentmonkey, Safari *Userscripts*, …), then open the [raw `RFD.user.js`](https://raw.githubusercontent.com/vPilotMcWillem/RFD-Realflight-Dispatcher-for-SimBrief/main/RFD.user.js) and press **Install**.
 3. Sign up at [airlabs.co](https://airlabs.co) for a free API key (about 1,000 queries/month).
 4. Put the key in [`apikey.ini`](apikey.ini) (`api_key=YOUR_KEY`).
 5. Open [dispatch.simbrief.com](https://dispatch.simbrief.com/), click **Load key** in the RFD toolbar and select the file.
