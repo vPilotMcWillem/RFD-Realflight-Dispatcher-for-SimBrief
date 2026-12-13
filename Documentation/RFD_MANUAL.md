@@ -66,7 +66,7 @@ The API key is stored in the browser's own `localStorage` — a standard, neutra
 
 **Your key file:** recommended format is `apikey.ini`, with a self-explanatory `api_key=` line (a blank template ships alongside the script):
 ```ini
-api_key=18789a38-2c74-4687-b764-f8981ad20f3d
+api_key=YOUR_AIRLABS_KEY
 ```
 A plain text file containing just the key (nothing else) also works, if you prefer.
 
