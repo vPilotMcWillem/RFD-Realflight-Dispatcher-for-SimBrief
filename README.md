@@ -1,7 +1,5 @@
 # RFD — RealFlight Dispatcher for SimBrief
 
-> **RFD is now called [TarmacSync](https://github.com/vPilotMcWillem/TarmacSync).** Install it from the **[TarmacSync install page](https://vpilotmcwillem.github.io/TarmacSync/install.html)**, then remove RFD in Tampermonkey (Dashboard, the bin at *RFD - RealFlight Dispatcher*). Your AirLabs key and settings stay. RFD 2.2 is the last version and only shows this message; the text below is about the old version.
-
 A userscript for [dispatch.simbrief.com](https://dispatch.simbrief.com/) that fills in a **real flight number** for your planned route using the [AirLabs](https://airlabs.co) API. Where available it also fills in **Gate, Terminal, Baggage Claim** and writes **Status / Delay** into the Dispatcher Remarks.
 
 Works with any userscript manager: Tampermonkey, Violentmonkey, Tamperish, Greasemonkey, Safari's built-in *Userscripts*.

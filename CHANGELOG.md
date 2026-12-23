@@ -2,6 +2,10 @@
 
 **Versioning:** the first number (`2.0`) is the script's own version, as set in `RFD.user.js`'s `@version` header — it only changes when the script's code changes. The number after the dot (`.1`, `.2`, ...) is the package/release revision — it increments when supporting files (manual, changelog, screenshots, zip packaging) are updated while the script itself stays byte-for-byte identical.
 
+## 2.3.0 — 2026-12-23
+
+RFD works again as in 2.1. Version 2.2 only showed a message; that is undone.
+
 ## 2.2.0 — 2026-12-23
 
 The last version. RFD is now called TarmacSync: this version only shows how to switch. The AirLabs key and settings stay.
